@@ -20,20 +20,20 @@ import org.springframework.web.multipart.MultipartFile;
 @AllArgsConstructor
 public class UploadedFileController {
 
-    private final UploadedFileService uploadedFileService;
-    private final EventProducer<FileUploadConfirmationRequested> eventProducer;
+  private final UploadedFileService uploadedFileService;
+  private final EventProducer<FileUploadConfirmationRequested> eventProducer;
 
-    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<UploadedFileResponse> upload(
-            @RequestParam("email") String email, @RequestParam("file") MultipartFile file) {
-        var entity = uploadedFileService.storeUpload(email, file);
+  @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+  public ResponseEntity<UploadedFileResponse> upload(
+      @RequestParam("email") String email, @RequestParam("file") MultipartFile file) {
+    var entity = uploadedFileService.storeUpload(email, file);
 
-        eventProducer.accept(
-                List.of(FileUploadConfirmationRequested.builder().fileId(entity.getId()).build()));
+    eventProducer.accept(
+        List.of(FileUploadConfirmationRequested.builder().fileId(entity.getId()).build()));
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(
-                        new UploadedFileResponse(
-                                entity.getId(), entity.getNomFichier(), entity.getEmail(), entity.getCreatedAt()));
-    }
+    return ResponseEntity.status(HttpStatus.CREATED)
+        .body(
+            new UploadedFileResponse(
+                entity.getId(), entity.getNomFichier(), entity.getEmail(), entity.getCreatedAt()));
+  }
 }

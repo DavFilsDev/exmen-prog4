@@ -14,16 +14,14 @@ import lombok.*;
 @Builder
 public class UploadedFileEntity {
 
-    @Id
-    @GeneratedValue
-    private UUID id;
+  @Id @GeneratedValue private UUID id;
 
-    @Column(name = "nom_fichier", nullable = false)
-    private String nomFichier;
+  @Column(name = "nom_fichier", nullable = false)
+  private String nomFichier;
 
-    @Column(name = "email", nullable = false)
-    private String email;
+  @Column(name = "email", nullable = false)
+  private String email;
 
-    @Column(name = "created_at", nullable = false)
-    private Instant createdAt;
+  @Column(name = "created_at", nullable = false)
+  private Instant createdAt;
 }

@@ -14,15 +14,15 @@ import org.springframework.web.bind.annotation.RestController;
 @AllArgsConstructor
 public class UploadedFileQueryController {
 
-    private final UploadedFileRepository uploadedFileRepository;
+  private final UploadedFileRepository uploadedFileRepository;
 
-    @GetMapping
-    public List<UploadedFileResponse> findAll() {
-        return uploadedFileRepository.findAll().stream().map(this::toResponse).toList();
-    }
+  @GetMapping
+  public List<UploadedFileResponse> findAll() {
+    return uploadedFileRepository.findAll().stream().map(this::toResponse).toList();
+  }
 
-    private UploadedFileResponse toResponse(UploadedFileEntity entity) {
-        return new UploadedFileResponse(
-                entity.getId(), entity.getNomFichier(), entity.getEmail(), entity.getCreatedAt());
-    }
+  private UploadedFileResponse toResponse(UploadedFileEntity entity) {
+    return new UploadedFileResponse(
+        entity.getId(), entity.getNomFichier(), entity.getEmail(), entity.getCreatedAt());
+  }
 }
